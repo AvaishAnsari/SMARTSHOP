@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartShop | Admin</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased text-slate-200">
+
+<!-- Navbar -->
+<nav class="glass-panel rounded-none border-t-0 border-x-0 border-b border-white/10 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_theme('colors.cyan.500/50')]">
+                    <i class="fa-solid fa-layer-group text-white text-lg"></i>
+                </div>
+                <a href="/products" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 tracking-wide">
+                    SmartShop
+                </a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <% if (typeof adminId !== 'undefined' && adminId) { %>
+                    <a href="/products/add" class="btn-neon-cyan text-sm py-1.5 px-4">
+                        <i class="fa-solid fa-plus mr-2"></i> New Product
+                    </a>
+                    <form action="/logout" method="POST" class="inline m-0">
+                        <button type="submit" class="text-gray-400 hover:text-white transition-colors text-sm font-medium ml-2">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                        </button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
